@@ -45,4 +45,97 @@
   <label>Repository<input name="repo" autocapitalize="none" autocorrect="off" required></label>
   <label>Branch<input name="branch" value="main" autocapitalize="none" autocorrect="off" required></label>
   <label>File path<input name="path" value="data/odo_upd_log.json" autocapitalize="none" autocorrect="off" required></label>
-  <label>Read-only token<input name="token" type="password" autocapitalize="none" autocorrect="off"
+  <label>Read-only token<input name="token" type="password" autocapitalize="none" autocorrect="off" required></label>
+  <div class="row"><button type="submit">Save</button></div>
+</form>
+
+<footer>
+  <div id="status"></div>
+  <div class="row">
+    <button id="refresh" type="button">Refresh</button>
+    <button id="settings" type="button">Settings</button>
+  </div>
+</footer>
+
+<script>
+const KEY = 'cardash.cfg';
+const SKIP = new Set(['needSave', 'moment', 'odo_rows', 'last_moment']);
+const STALE_HOURS = 3;
+const $ = s => document.querySelector(s);
+let cfg = JSON.parse(localStorage.getItem(KEY) || 'null');
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function render(d) {
+  const box = $('#cars');
+  box.replaceChildren();
+  for (const k of Object.keys(d).filter(k => !SKIP.has(k))) {
+    const card = el('section', 'card');
+    card.append(el('div', 'plate', k));
+    const m = String(d[k]).match(/odometer:\s*([\d\s\u00a0\u202f]+?),\s*added\s*([\d\s\u00a0\u202f]+)\s*KM/i);
+    if (m) {
+      const odo = el('div', 'odo', m[1].trim());
+      odo.append(el('small', '', 'KM'));
+      const added = parseInt(m[2].replace(/\D/g, ''), 10) || 0;
+      card.append(odo, el('div', 'delta' + (added > 0 ? ' up' : ''), '+' + added + ' km since last reading'));
+    } else {
+      card.append(el('div', 'raw', String(d[k])));
+    }
+    box.append(card);
+  }
+
+  const ageH = (Date.now() - new Date(String(d.moment).replace(' ', 'T'))) / 36e5;
+  const stale = !(ageH <= STALE_HOURS);
+  $('#status').replaceChildren(
+    el('div', stale ? 'warn' : '', 'Script run: ' + d.moment + (stale ? ' (stale, check the Action)' : '')),
+    el('div', '', 'Last odometer record: ' + d.last_moment),
+    el('div', '', (d.needSave ? 'Last run saved new points' : 'Last run saved nothing') + ' | ' + d.odo_rows + ' rows stored')
+  );
+}
+
+async function load() {
+  if (!cfg) { $('#setup').hidden = false; return; }
+  $('#status').textContent = 'Updating...';
+  try {
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?ref=${cfg.branch}`;
+    const r = await fetch(url, {
+      cache: 'no-store',
+      headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github.raw+json' }
+    });
+    if (!r.ok) {
+      const why = r.status === 401 ? 'token rejected or expired'
+                : r.status === 404 ? 'repo, branch or path not found, or token lacks access'
+                : 'request failed';
+      throw new Error(r.status + ': ' + why);
+    }
+    render(await r.json());
+  } catch (e) {
+    $('#status').replaceChildren(el('div', 'warn', 'Error: ' + e.message));
+  }
+}
+
+$('#setup').addEventListener('submit', e => {
+  e.preventDefault();
+  cfg = Object.fromEntries(new FormData(e.target));
+  localStorage.setItem(KEY, JSON.stringify(cfg));
+  $('#setup').hidden = true;
+  load();
+});
+
+$('#settings').addEventListener('click', () => {
+  if (cfg) for (const [k, v] of Object.entries(cfg)) $('#setup').elements[k].value = v;
+  $('#setup').hidden = false;
+});
+
+$('#refresh').addEventListener('click', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+setInterval(load, 300000);
+load();
+</script>
+</body>
+</html>
