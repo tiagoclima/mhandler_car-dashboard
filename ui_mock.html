@@ -288,7 +288,7 @@ const monStart = ds => addDays(ds, -((new Date(Date.parse(ds)).getUTCDay() + 6) 
 const fmtShort = ds => new Date(Date.parse(ds)).toLocaleDateString('en-GB', { day:'numeric', month:'short', timeZone:'UTC' });
 const fmtDay = ds => new Date(Date.parse(ds)).toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
 const sel = v => v === 'all' ? [0, 1] : [v];
-const imgUrl = c => '../frontend/images/' + encodeURIComponent(c.img) + '_s.png';
+const imgUrl = c => './images/' + encodeURIComponent(c.img) + '_s.png';
 const icon = id => `<svg><use href="#${id}"/></svg>`;
 
 function rng(seed) {
