@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
 <title>Cars - UI mock</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Cpath d='M10 40v-6l4-9c1-2 2-3 5-3h18c3 0 4 1 6 3l6 7 6 2c2 1 3 2 3 4v2z' fill='%23e6e8eb'/%3E%3Ccircle cx='20' cy='42' r='5' fill='%230b0b0c' stroke='%2300adef' stroke-width='2.5'/%3E%3Ccircle cx='46' cy='42' r='5' fill='%230b0b0c' stroke='%2300adef' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAQAElEQVR4nOzdC1xVVb4H8P9+nAcPAUWUEklMBpwRy0Qh1CJ1NC28U3TVaVILC7G5n2s62kySt5mMmXvzlZMOSFd89BIVa66aoqgoZoKgKXxUrogKBxUReQjyOmfvWYQfwnPWOZ73Po//t8+ncp8Dx836sfZ67bV5URTBZgoLi4qLi0tLS69cKVepqmpqahobG1paWjUaDSBTcBzn4aH08fENCAgIChoQEjI4LCwsIiIiMnIk2Axj9XCUlJRkZx/Izc09ceJEW1sbIFtSKBQxMTGxsbGTJ08aNmwYWJXVwqFSqbZty8zKyiJVBSApkIokPj5+5swZQUFBYA1WCEd+fn56+meZmZmAHMOMGTMSE9+KiooCy1gUjoKCU2vWrN69ew8gxxMX9+LChYtGjx4F5jIzHKRpuXz58oyMTYAcW0LCG8uWLSPNWDCdOeHYsmVrcnJyfX09IGfg5+eXkpIyZ86sMJFp4Whqalqw4B1sXjgj0hBZu/YTb29v47/EhHCcPJk/f/78S5cuAXJOoaGhqamp0dHGNlSNDcf27dsTEuYCcn4ZGRunT59uzDtZY96UlpaGyXAZpChJgRrzzoeHY+3atYsXLwHkQkiBkmJ96NseclkhEcNkuKqVK1ckJSUZeIOhcGA7w+UZbn/oDQfpm0ycOBGQq8vJydHXf6GHg4xnjBv3DPZa3QHp3+blHaOOf9AbpGSkC5PhJkhBk+KmvkQJBxkdxzFQt0KKmxS67nHtywqZURsx4imcN3E3ZP7lzJnTWvNz2jUHmWvFZLghUuik6LUOPlBzFBScGj9+PCB3dfjw4Z7rPx6oOdasWQ3IjWkF4OeaIz8/f8IEHNhwd4cO5XSvL/y55khP/wyQ2+sZg/s1h0qlCg8fCggBXLx4oWv9+v2aY9s2HNhA93WH4X44srKyAKGfdIehMxwlJSV4JxLqRsJAIgFd4cjOPgAI9dAVic5w5ObmAkI9dEWis7fi798X73hGPSkUitra23xhYREmA2khkSDB4LEpiqhIMPjS0lJASAcJBn/lSjkgpIMEg/P19auurgaEHuTp6ckplR53794FhB7EETIZ397eAQg9SBQFEg/ephsKIiel0Qgcz8sAIR2kyjDqLnvknjAcSC8MB9ILw4H0wnAgvTAcSC8MB9ILw4H0wnAgvTAcSC8MB9ILw4H0wnAgvTAcSC8MB9ILw4H0wnAgvTAcSC8eHMn48eMjR0c9EhjYN6CTv7+/n19vcEhtbW21tberq2/V1dXdqq6uqLi2f9/eykoVuBDGy8uEB43aSL/+/V9/IyE+/pU+ffqAMzt79uyurB3//Pbb5uZmcH7Sh2PKlKmr1qyRyeTgKurr6/747pLDhw6Bk+PkcilLZcbMmStWreY4DlyIUukRFzetj3+fo06+2ZqUNcfTMWO2fv4FuK7vj+e9PT/p3r174JwkC0evXr0OHjpCmpzg0s6dOztn1mtNTU3ghCTryr77x/dcPhnE8OFPfL1te9++fcEJSVNzhIWH797zHcMw4B6qb958fc7ssjIne6aiNDXH0qXJ7pMMon9g4M5d3wz95S/BqUgQjsGDH48ZMxbcjJeX18aMzVpP2HNwEoQjcV4SuCWSjE2bt3p6eoCTsHc4fH394qZNA3dFGlv/SN3Ass4xpWXvQbB5SfNiYsaAGwsOfszX1/fY0aPg8OwaDvJZf1+3XqlUgnt74skna2tri4vPgWOza/1GLijksgII4IM//2XM2HHg2Ow6zpF9MId0VQD95N69lpd/M+3y5TJwVParOchMCiajJ9Jt2bx1qyN3bu0XjjcS5gJ6UGDgI6Rz67CNMDuFIzh4YGxsLCAdpHO79tP1jjlebKfeyqI/LCFTUIBoQkJCPD09jx/PAwdjj3CQkeOVq9fIZLiPtl5PPTXy+vWqC+fPgyOxx2XltVmzPTycZsxYKil//e/Ro6PAkdi8K8vz/PETJ91h6YblmpqaXnn5Jcfp3Nq85pgy9QVMhpG8vb1J57Z3b0e5G8Pm4UhMnAfIaKRzu3HTZmlXfXezbThGRkaGDx0KyBQREcNXr1nrCJ1b2/ZW3n9/2eNDhgAy0ZAhQ0i5nDjxPUjKhjUHqSEn/noSILPMS5ofN+3fQFI2rDn+c8E7pPsOyFyTJk8eO3acUulRWVnR2toKdmerriwZ+Pr+h3zyb0AWEwShoCD/u717yD+NjQ1gL7aqOX732qwJEycCsgbSOA0KGvjc+Alz33xz5MhIXsZXVlS0t7eDjdmk5mBZ9mjecdLmAGQbHR3tecfy9u7dk3Mw+969FrANm4Rj0uTn1/8jFZDttbW1Hc09smf37sOHD5H/B6uySTi++OrrqKhoQHZEWqy5uUd27dxx5MgRsBKbhCP3WN6AAUGApFBWdmnVyhU5Bw+CxXBPMFczZEhoalr6xytWWj4TjuFwTS+9HL/nu2wLF1hhOFxWcPDAzB07x457BszlWLsJamlUw4V7TGUrU68BtQCeHPSXi497iEOcf+VQm8iUNEFFK3NHDR0CKDkI4GGwJwz1FMB6eJ5PTdvwwtTnK65dA9M5YjiutTLf1DAH7zBnmugzk/4y8Vk/eMFfmOIvglO53cFk3YIDd9gfGumn5s2x4/zEqX2E+H7WOTWlUvnhh8tfnzMbTOdYvZXSe8z6KnbnLWNnq8mvWuIjwuxAa/622ciNdlhXyW26aeyp9ZOLbz0q/n6AdU5tWtwLZixQtcnw+etvJPj4+ICJVlWy80q5880mrGOo64CcOuZoA/MLT/FRBTisjTfY2efZoiYTTq1Zw+TVM/93mw1WioMtvoyKIuQeOQwmcogGKalsXz3Praow8y9T2MjEneO33nTExjW5NvzHJW5ZOdsumrN451ILzDrPfVJp6VackaMiwXTS/0BJC+PfS7jcOksXPv3pMvtJpWPlo1kD00u4XbcsPbWPK5j3yy06tZCQwWA6iX+apBuScJEttdJGnR9XsGlVDpSPuaX89w3WWe2XcYNdftX8U5PJZGbsIi9xb2VBKXfBYCODaa5ny88ytdcZTbvo5Sc8GioEG9p27cOrLOnr/rqP9L2YJWXssTqD72hr4crPMLcqmY5W0bOXEPi4MNjQmFVqFTtIKc4KNPPUvL096+vrTPoSKcOxvoo5qP9qwhVly458yZ3TnkYS/R9Vx7zc8fxbYi/6LvpLy7kxfhpPVsp8ZN1ivqzW+4vOXTjB52zlT+3VOi5691Y//Rv15ASh3yDqFyaTU/PVDPaw06lJ1pVVtUF0IU/tqDENNfItyXzhPgNfLiq92l/9QB37W+qriQOEPw+SrH+rESG6iK+izp9r1Iot7/G52wx/h/bp73W8+Db1pTh/YUO4Oaf23LNjVaoqk75Esit0qoqlniKrKlUuf8lwMgimtVmR8a58x/9QX02vYsngI0gk7TpLTQZzt9YjJf6hySDk2/+myFhCfWl3LZt/106lJk04GtSwhdbzJC0Mxd8T2VvGjvXKdq+T7aWvKvqiWrJwbL1B/2jFp0ls2WkwDsmQ/Mu/UF/6/KadTs0mbY7Nmzb16mVoEOxMvyeEYMoKU/nn/8XeLAdTyDP/qgmLFoaM0Dq+tbzZ+9t0sLvLviGVoS/rHpdnpnAXT4IpZNn/K4SNUkdO1TpO+saDstPkGtPWfTU03gUTSbP3eevCzZoRE7QOkmaa8m8zwHSaJye0Ltqse9zjw2ls2Rmwr/bZH3VMnKN1kL111WOxOdvDka5Zy0fZuscV69/m83eDjUlzWRHCR+se5I8+/GJMxf14iLRUdI9rQkeD3Wl+MUr3oNmnxlac585Snvgk0D7F6iQIh9gvWPTopXucO30AzMWdpUwcCAPDwM5YjjoMw53JAXNxP1JPzR53IEswziH4U3q55FefdEDAXOwVyoavYt+BYF9kDEb3IDkvasVmJI52akJfeyzRlWIQzIvSVmXqboIF2LrrugdFT5Nnhi0kevrqHmTqq8ECzJ0blKNevmB7EoRDBFpPTNCAJQTaoIn9959naJ9o6alpjP0ga5MgHEwbZZ5N31i4kcRelM2DLLlOmamV8iw30duyU/Oh7YvUYo+HxknQIGXuUK4gQpBFjUdqA41eIdsS9eJISlfs8yiYSxhIaeFSf4ZWJ0E42BuXKFcBuYdmmPnrpDXDKKMITJW9n6lGKkUyy6p7XDPcglOLoJwae/3/wfakGOcQBO5yke5h9dh4MIsQ/CvN0Bjd49xlY8eqrYi7XKh7UD3mFTDLT/O0L9E+pQhsT5pBMO5cru5BMhEvhJqz2UvHi/MpR9tauJJjYHdcMeVDNWFR6lEvgOk652Y53shPsTqJwlGwl3q87bcfgInUz0xXR1O2R+IL9tC7MDbWuUqjgzLr0f7qMtHHtKfLaobHdkylPA+PO3+cqakE25MmHOyNy1wRZcqAzJ+1vb0OjEZmVdreXEV9ic/9GiTR1iLL/Ur3sOg/oO3360nTCowjDH6yLelT6kvGTPpbhWTrOWT76FOmpBpo/cMW6lCj9jvHv0adbyP4on3cpVMgEdn+z6jHScOoZekOw8scu5BrUOuftonelKdasZfP8if/CXbBSbUfKltbJfoFCiERui+JgSHq535HBn/YyguMukP3DZrw6PZZyzumJOr75mTSkmm8DRJh7jUyIFLbyGLvQPX4WeSnzl4vow7DCIMi2mcmd7yyBHh6uSgy3mWrr4JdSDNlf5/Ss2X5fqF/iN43CBoyZcWV/8jUVgFJibefMCBUM3SM4UER+dcfyfZtAKm1Lt1BQmzgDVxxLld2urPr294CXp0LjDXhTxteYyzbny7/ajnYi6Th6JxVH9WavNOK49z80UzFxsXgAIR+j7UmZ4m9+4OVkJln5ao5YEectNtss3euc5Xnqd0NM5AeimLDAnAMTHMDV1aoGTkF5FZ4Shd38aRy7VzQqMGOOMn3YO/suZSd1gx/FhSeYAH+yFeK9HfAkZDxe64kTwiPtnDmiCvcr/xkLrWHbFPShwM6V9FdI8MDQuAgMdCcu/bI75P8iw/ku1aC42EabvHHs8Q+jxjTSaGSf7NKsSXZ0qldszhEOOCnFj7/w7fsnRtiUJjoZcKDifnjO5Trkrhix336N6Nu54v2s5WlYv9Bop8JTRAyFKRMW2C3jqsuiRukVOox8eqYlzQRzxp4D+m/8AV7+WPb2SrzF1nZnyby+Y6YeM3ISQYWZDB373CnvpMd32H8fQw24ojh6CJ6+gpho0htLPQN7hwOYnmmvZmpr2avX2bLz7LXSsB5yZVktkV47FdCwGOdzRFexrS3MA01zI1y7uo5yTPRzXHDgSSHuwkivTAcSC8MB9ILw4H0YjnO0s3IkEsiwWA9PKww8o9cDwkG6+Njj3unkNMhwWADAgIAIR0kGGxQ0ABASAcJBm/e9qXI5ZFg8GFhdt/EAjkDEgw+IiICENJBgsGIoujv39fqT51EucnHlQAAAotJREFUTk2hUNTW3u4cIY2JiQGEeuiKRGc4YmNjAaEeuiLRGY7JkycBQj10RaIzHMOGDcNmKepGwkAiAd2zsvHxZu6NgVxPdxg6eyvkPyqVKjzcHltbIsd38eKFoKDOrSzv1xzkDzNmmLO1NHIxJAZdyYCei30SE98C5PZ6xuDncERFRcXFvQjIjZEAkBh0//GBZYILFy4C5Ma0AvBAOEaPHpWQ8AYgt0SKngSg55H7vZVuNTU1I0Y8VV9fD8id+Pn5nTlzWmvll/bqc/JySkoKIDdDCl13TSDl1oQ5c2Zjt9atkOImha57XPuy0qWpqWncuGcuXbL39tDI/kJDQ/Pyjnl7U26Zpt/URN6amkp/6iJyMaSgqckAA3e8RUdHZWRsBOTSSBGTgtb3qqHbIadPn75y5QpALooULiliA294yL2ySUlJKSkfAXI5pFhJ4Rp+D71BqiUtLW3x4iWAXAWpMx6aDDAyHMT27dsTEuYCcn6knWH4atLN2C0YyLfLyckh3R5ATosUHylEI5MBJu3PQZq1pEOM42NOihQcKT4DfRNdxl5WetqyZWtycjLOvzgLMm9CRsepY6CGmbOzD/kYMkmD87dOgRQTKSwzkgHm1RzdCgpOrVmzevfuPYAcT1zciwsXLtKahTeJReHokp+fn57+WWZmJiDHQJoXiYlv9VzTZR4rhKOLSqXati0zKyuruLgYkBQiIiLi4+Nnzvx5hbCFrBaObiUlJdnZB3Jzc0+cOIH3Z9uaQqGIiYmJjY2dPHlS151IVmT9cPRUWFhEKpLS0tIrV8pVqqqamprGxoaWllaNRoIHRDg1juM8PJQ+Pr4BAQFBQQNCQgaHhYWRqiIy0pwn8RrpXwAAAP//3OPufgAAAAZJREFUAwAPHnpb0dDsQgAAAABJRU5ErkJggg==">
 <style>
   :root { --bg:#000; --card:#0c0d0f; --card2:#131518; --line:#25282c; --txt:#eceef0; --mut:#8a9096; --dim:#4a4f55;
     --acc:#00adef; --acc2:#8ee4ff; --silver:#c9ced4; --bad:#ff6b6b;
@@ -55,7 +57,7 @@
   .odo small { font-size:.78rem; margin-left:6px; color:var(--mut); letter-spacing:.15em; }
   .sub7 { font-size:.72rem; color:var(--mut); margin-top:6px; }
   .car img { width:150px; max-width:45%; height:auto; filter:drop-shadow(0 8px 10px #000); }
-  .chips { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:8px; margin-top:10px; }
+  .chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px; }
   .chip { background:var(--card2); border-radius:10px; padding:7px 10px; }
   .chip span { display:block; font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
   .chip b { font-size:1.02rem; font-weight:400; font-variant-numeric:tabular-nums; }
@@ -433,17 +435,14 @@ function dayDetail(ds, cars) {
 function renderHome() {
   $('#home').innerHTML = CARS.map((c, ci) => {
     const d = dayRec(ci, TODAY), ls = lastKnown(ci);
-    const hasSoc = Object.values(DATA[ci]).some(dd => dd.samples.some(s => s.soc >= 0));
-    const socVal = ls && ls.s.soc >= 0 ? ls.s.soc + '%' : '-';
+    const socVal = !c.ev ? 'N/A' : (ls && ls.s.soc >= 0 ? ls.s.soc + '%' : '-');
     const fuelPct = ls ? ls.s.fuel + '%' : '—';
     const last7 = Array.from({ length:7 }, (_, i) => dayRec(ci, addDays(TODAY, i - 6)).km);
     const sum7 = last7.reduce((a, b) => a + b, 0);
     const dLabels = Array.from({ length:7 }, (_, i) => 'MTWTFSS'[(new Date(Date.parse(addDays(TODAY, i - 6))).getUTCDay() + 6) % 7]);
     const weekDates = Array.from({ length:7 }, (_, i) => addDays(monStart(TODAY), i)).filter(ds => ds <= TODAY);
     const weekKm = weekDates.reduce((a, ds) => a + dayRec(ci, ds).km, 0);
-    const weekSamples = weekDates.reduce((a, ds) => a + dayRec(ci, ds).samples.length, 0);
     const monthKm = Array.from({ length:+TODAY.slice(8) }, (_, i) => dayRec(ci, `${TODAY.slice(0, 8)}${p2(i + 1)}`).km).reduce((a, b) => a + b, 0);
-    const third = c.ev ? ['SOC', (ls ? ls.s.soc : '—') + '%'] : ['Tank', (ls ? ls.s.fuel : '—') + '%'];
     return `<article class="car" role="button" tabindex="0" data-act="car" data-v="${ci}">
       <div class="car-top"><div><div class="plate">${c.plate}</div><div class="model">${c.model}</div></div></div>
       <div class="car-mid">
@@ -452,14 +451,13 @@ function renderHome() {
       </div>
       <div class="chips">
         <div class="chip"><span>Today</span><b class="acc">+${d.km} km</b></div>
-        <div class="chip"><span>Samples</span><b>${d.samples.length}</b></div>
-        <div class="chip"><span>Fuel</span><b>${fuelPct}</b></div>
-        ${hasSoc ? `<div class="chip"><span>SOC</span><b>${socVal}</b></div>` : ''}
-      </div>
-      <div class="chips">
         <div class="chip"><span>Week km</span><b>${fmt(weekKm)}</b></div>
         <div class="chip"><span>Month km</span><b>${fmt(monthKm)}</b></div>
-        <div class="chip"><span>Week samples</span><b>${weekSamples}</b></div>
+      </div>
+      <div class="chips">
+        <div class="chip"><span>Samples</span><b>${d.samples.length}</b></div>
+        <div class="chip"><span>Fuel</span><b>${fuelPct}</b></div>
+        <div class="chip"><span>SOC</span><b>${socVal}</b></div>
       </div>
       <div class="spark">${spark(last7, c.hex)}<div class="dlab">${dLabels.map(l => `<span>${l}</span>`).join('')}</div></div>
     </article>`;
