@@ -54,6 +54,7 @@ let MIN_YEAR = +TODAY.slice(0, 4);
 let MAX_YEAR = +TODAY.slice(0, 4);
 let FIRST = TODAY;
 let scrollDetail = false;
+let scrollFlag = false;
 let loading = false;
 
 const S = { screen:'home', period:'month', anchor:TODAY, cars:'all', kind:'bars', selDay:null,
@@ -290,9 +291,14 @@ function renderCal() {
       total += cnt;
       cells += `<button class="d l${lvl(cnt)}${ds === S.calSel ? ' sel' : ''}" data-act="day" data-v="${ds}" aria-label="${ds}: ${cnt} samples">${dd}</button>`;
     }
-    return `<div class="month"><div class="mh"><b style="font-weight:400">${MON_LONG[mi]}</b><span>${fmt(total)} samples</span></div>` +
+    return `<div class="month" id="m-${y}-${p2(m)}"><div class="mh"><b style="font-weight:400">${MON_LONG[mi]}</b><span>${fmt(total)} samples</span></div>` +
       `<div class="wk">${'MTWTFSS'.split('').map(x => `<span>${x}</span>`).join('')}</div><div class="days">${cells}</div></div>`;
   }).join('');
+  if (scrollFlag) {
+    scrollFlag = false;
+    const cur = document.getElementById(`m-${TODAY.slice(0, 7)}`);
+    if (cur) cur.scrollIntoView({ block:'start' });
+  }
 }
 
 function renderYears() {
@@ -319,6 +325,8 @@ function render() {
   $('#main').classList.toggle('fit', S.screen === 'home');
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === S.screen));
   $('#sub').textContent = S.screen === 'home' ? 'Today · ' + fmtShort(TODAY) : SUB[S.screen];
+  $('#upd').hidden = S.screen !== 'home' || !SYNC_TEXT;
+  $('#upd').textContent = SYNC_TEXT ? `Last update ${SYNC_TEXT} (Lisbon)` : '';
   ({ home:renderHome, trends:renderTrends, calendar:renderCal, years:renderYears })[S.screen]();
 }
 
@@ -360,6 +368,7 @@ function readHash() {
     S.selDay = isDate(d) && S.period !== 'year' ? d : null;
   } else if (S.screen === 'calendar') {
     const y = parseInt(q.get('y'), 10);
+    if (!q.has('y')) scrollFlag = true;
     S.calYear = clampYear(Number.isFinite(y) ? y : +TODAY.slice(0, 4));
     S.calCars = q.get('c') || 'all';
     const d = q.get('d');
@@ -375,6 +384,7 @@ function commit() {
 
 function go(screen) {
   S.screen = screen;
+  if (screen === 'calendar') { S.calYear = +TODAY.slice(0, 4); S.calSel = null; scrollFlag = true; }
   $('#main').scrollTop = 0;
   commit();
 }
