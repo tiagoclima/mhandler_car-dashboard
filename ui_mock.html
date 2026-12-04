@@ -50,14 +50,12 @@
   .car-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
   .plate { font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; color:var(--txt); }
   .model { font-size:.72rem; color:var(--mut); margin-top:2px; }
-  .seen { font-size:.72rem; color:var(--mut); text-align:right; line-height:1.4; font-variant-numeric:tabular-nums; }
-  .seen small { display:block; font-size:.62rem; color:var(--dim); }
   .car-mid { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; }
   .odo { font-size:2.25rem; font-weight:200; line-height:1; letter-spacing:.01em; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .odo small { font-size:.78rem; margin-left:6px; color:var(--mut); letter-spacing:.15em; }
   .sub7 { font-size:.72rem; color:var(--mut); margin-top:6px; }
   .car img { width:150px; max-width:45%; height:auto; filter:drop-shadow(0 8px 10px #000); }
-  .chips { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  .chips { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:8px; margin-top:10px; }
   .chip { background:var(--card2); border-radius:10px; padding:7px 10px; }
   .chip span { display:block; font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
   .chip b { font-size:1.02rem; font-weight:400; font-variant-numeric:tabular-nums; }
@@ -166,7 +164,7 @@
     <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4M11 16V6M16 16v-7"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
     <symbol id="i-years" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -273,7 +271,6 @@ const CARS = [
   { plate:'AZ 48 MO', model:'GLC Coupé 300 e 4MATIC', img:'AZ 48 MO', ev:true,  hex:'#00adef', start:54103 },
   { plate:'29-ZB-85', model:'B 180 d',                img:'29-ZB-85', ev:false, hex:'#c9ced4', start:106696 }
 ];
-const CITIES = ['Cascais','Lisboa','Sintra','Porto','Madrid'];
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MON_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const SUB = { trends:'Distance', calendar:'Samples', years:'History' };
@@ -309,7 +306,6 @@ const DATA = CARS.map((car, ci) => {
     const active = r() < 0.55;
     const n = active ? 1 + Math.floor(r() * r() * 14) : (r() < 0.08 ? 1 : 0);
     const km = active && n ? Math.round(4 + r() * r() * 130) : 0;
-    const city = CITIES[Math.floor(r() * CITIES.length)];
     fuel = Math.min(95, Math.max(8, fuel - r() * 3 + (r() < 0.15 ? 40 : 0)));
     soc = Math.min(100, Math.max(10, soc - r() * 4 + (r() < 0.2 ? 35 : 0)));
     const start = odo;
@@ -321,8 +317,7 @@ const DATA = CARS.map((car, ci) => {
         t: p2(Math.floor(min / 60)) + ':' + p2(min % 60), min,
         odo: Math.round(start + km * f),
         fuel: Math.round(Math.max(5, fuel - i * 0.3)),
-        soc: Math.round(Math.max(5, soc - i * 0.4)),
-        city
+        soc: !car.ev || r() < 0.3 ? -1 : Math.round(Math.max(5, soc - i * 0.4))
       });
     }
     odo += km;
@@ -428,9 +423,9 @@ function dayDetail(ds, cars) {
     const zoom = d.samples.length
       ? lineSVG([{ color:c.hex, pts:d.samples.map(s => [s.min, s.odo]) }], { x0:360, x1:1380, xl:[6, 9, 12, 15, 18, 21].map(h => ({ x:h * 60, label:h + 'h' })) })
       : '<div class="empty">No samples this day</div>';
-    const rows = d.samples.map(s => `<tr><td>${s.t}</td><td>${fmt(s.odo)}</td><td>${s.fuel}%</td><td>${c.ev ? s.soc + '%' : '—'}</td><td>${s.city}</td></tr>`).join('');
+    const rows = d.samples.map(s => `<tr><td>${s.t}</td><td>${fmt(s.odo)}</td><td>${s.fuel}%</td><td>${s.soc >= 0 ? s.soc + '%' : '—'}</td></tr>`).join('');
     return `<div class="dcar"><div class="dsum"><span class="dot" style="background:${c.hex}"></span><b>${c.plate}</b>${d.km} km · ${d.samples.length} samples</div>${zoom}` +
-      (d.samples.length ? `<table><thead><tr><th>Time</th><th>Odometer</th><th>Tank</th><th>SOC</th><th>City</th></tr></thead><tbody>${rows}</tbody></table>` : '') + '</div>';
+      (d.samples.length ? `<table><thead><tr><th>Time</th><th>Odometer</th><th>Tank</th><th>SOC</th></tr></thead><tbody>${rows}</tbody></table>` : '') + '</div>';
   }).join('');
   return `<div class="panel detail"><div class="dhead"><b style="font-weight:400">${fmtDay(ds)}</b><button class="iconbtn sm" data-act="closeday" aria-label="Close day">${icon('i-close')}</button></div>${body}</div>`;
 }
@@ -438,7 +433,9 @@ function dayDetail(ds, cars) {
 function renderHome() {
   $('#home').innerHTML = CARS.map((c, ci) => {
     const d = dayRec(ci, TODAY), ls = lastKnown(ci);
-    const seen = ls ? `${ls.s.t}<small>${ls.s.city}${ls.ds === TODAY ? '' : ' · ' + fmtShort(ls.ds)}</small>` : '—';
+    const hasSoc = Object.values(DATA[ci]).some(dd => dd.samples.some(s => s.soc >= 0));
+    const socVal = ls && ls.s.soc >= 0 ? ls.s.soc + '%' : '-';
+    const fuelPct = ls ? ls.s.fuel + '%' : '—';
     const last7 = Array.from({ length:7 }, (_, i) => dayRec(ci, addDays(TODAY, i - 6)).km);
     const sum7 = last7.reduce((a, b) => a + b, 0);
     const dLabels = Array.from({ length:7 }, (_, i) => 'MTWTFSS'[(new Date(Date.parse(addDays(TODAY, i - 6))).getUTCDay() + 6) % 7]);
@@ -448,7 +445,7 @@ function renderHome() {
     const monthKm = Array.from({ length:+TODAY.slice(8) }, (_, i) => dayRec(ci, `${TODAY.slice(0, 8)}${p2(i + 1)}`).km).reduce((a, b) => a + b, 0);
     const third = c.ev ? ['SOC', (ls ? ls.s.soc : '—') + '%'] : ['Tank', (ls ? ls.s.fuel : '—') + '%'];
     return `<article class="car" role="button" tabindex="0" data-act="car" data-v="${ci}">
-      <div class="car-top"><div><div class="plate">${c.plate}</div><div class="model">${c.model}</div></div><div class="seen">${seen}</div></div>
+      <div class="car-top"><div><div class="plate">${c.plate}</div><div class="model">${c.model}</div></div></div>
       <div class="car-mid">
         <div><div class="odo">${fmt(odoOf(ci, TODAY))}<small>KM</small></div><div class="sub7">${fmt(sum7)} km in last 7 days</div></div>
         <img alt="" src="${imgUrl(c)}">
@@ -456,7 +453,8 @@ function renderHome() {
       <div class="chips">
         <div class="chip"><span>Today</span><b class="acc">+${d.km} km</b></div>
         <div class="chip"><span>Samples</span><b>${d.samples.length}</b></div>
-        <div class="chip"><span>${third[0]}</span><b>${third[1]}</b></div>
+        <div class="chip"><span>Fuel</span><b>${fuelPct}</b></div>
+        ${hasSoc ? `<div class="chip"><span>SOC</span><b>${socVal}</b></div>` : ''}
       </div>
       <div class="chips">
         <div class="chip"><span>Week km</span><b>${fmt(weekKm)}</b></div>
