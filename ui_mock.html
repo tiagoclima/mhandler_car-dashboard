@@ -279,7 +279,7 @@ const SUB = { trends:'Distance', calendar:'Samples', years:'History' };
 const S = { screen:'home', period:'month', anchor:TODAY, cars:'all', kind:'bars', selDay:null, calYear:2026, calCars:'all', calSel:null };
 
 const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const $$ = s => [...document.querySelectorAll(s)]; 
 const p2 = n => String(n).padStart(2, '0');
 const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const addDays = (ds, n) => new Date(Date.parse(ds) + n * 864e5).toISOString().slice(0, 10);
