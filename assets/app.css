@@ -58,7 +58,7 @@ nav button.on svg { filter:drop-shadow(0 0 6px rgba(0,173,239,.55)); }
 .spark { flex:1 1 auto; min-height:52px; display:flex; flex-direction:column; padding-top:6px; }
 .spark svg { flex:1 1 auto; min-height:40px; max-height:120px; width:100%; height:auto; display:block; }
 .spark.tall svg { height:64px; }
-.upd { font-size:.62rem; letter-spacing:.06em; color:var(--dim); text-align:center; margin-top:-4px; }
+.upd-car { font-size:.6rem; letter-spacing:.04em; color:var(--dim); white-space:nowrap; text-align:right; padding-top:2px; }
 
 /* Shared */
 .seg { display:flex; gap:3px; padding:3px; background:var(--card); border:1px solid var(--line); border-radius:11px; }

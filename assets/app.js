@@ -217,8 +217,9 @@ function renderHome() {
     const p = c.plate, d = dayRec(p, TODAY), last = LATEST[p];
     const last7 = rangeDates(addDays(TODAY, -6), TODAY);
     const fuel = last && last.fuel != null ? last.fuel + '%' : '—';
+    const upd = last ? momentToLisbon(last.moment) : null;
     return `<article class="car" role="button" tabindex="0" data-act="car" data-v="${esc(p)}">
-      <div class="car-top"><div><div class="plate">${esc(p)}</div><div class="model">${esc(c.model)}</div></div></div>
+      <div class="car-top"><div><div class="plate">${esc(p)}</div><div class="model">${esc(c.model)}</div></div>${upd ? `<div class="upd-car">Updated ${upd.ds} ${upd.hm}</div>` : ''}</div>
       <div class="car-mid">
         <div><div class="odo">${last ? fmt(last.odo) : '—'}<small>KM</small></div><div class="sub7">${fmt(sumKm(p, last7))} km in last 7 days</div></div>
         <img alt="" src="./images/${encodeURIComponent(p)}_s.png">
@@ -325,8 +326,6 @@ function render() {
   $('#main').classList.toggle('fit', S.screen === 'home');
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === S.screen));
   $('#sub').textContent = S.screen === 'home' ? 'Today · ' + fmtShort(TODAY) : SUB[S.screen];
-  $('#upd').hidden = S.screen !== 'home' || !SYNC_TEXT;
-  $('#upd').textContent = SYNC_TEXT ? `Last update ${SYNC_TEXT} (Lisbon)` : '';
   ({ home:renderHome, trends:renderTrends, calendar:renderCal, years:renderYears })[S.screen]();
 }
 
@@ -471,26 +470,27 @@ async function gh(cfg, path, accept) {
 }
 
 function buildModel(odoFiles, statsFiles, log) {
-  const order = new Set(), seen = new Set(), rows = [], yearFiles = {}, years = new Set();
+  const order = new Set(), seen = new Map(), rows = [], yearFiles = {}, years = new Set();
   DAYS = {};
   for (const { name, data } of odoFiles) {
     for (const r of data) {
       if (!r || !r.licensePlate || typeof r.moment !== 'string' || typeof r.odometer !== 'number') continue;
       order.add(r.licensePlate);
       const key = r.licensePlate + '|' + r.moment;
-      if (seen.has(key)) continue;
-      seen.add(key);
       const lz = momentToLisbon(r.moment), ds = lz.ds, yr = +ds.slice(0, 4);
       years.add(yr);
       (yearFiles[yr] ||= new Set()).add(name);
-      rows.push({
+      const row = {
         plate: r.licensePlate, moment: r.moment, ds,
         min: lz.min, hm: lz.hm,
         odo: r.odometer,
         fuel: typeof r.tankLevelPercent === 'number' ? r.tankLevelPercent : null,
         soc: typeof r.soc === 'number' && r.soc >= 0 ? r.soc : null,
         model: r.model || ''
-      });
+      };
+      // same plate+moment can appear more than once; the last one written wins
+      if (seen.has(key)) rows[seen.get(key)] = row;
+      else { seen.set(key, rows.length); rows.push(row); }
     }
   }
   rows.sort((a, b) => a.moment < b.moment ? -1 : a.moment > b.moment ? 1 : 0);
